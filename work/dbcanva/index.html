@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DBCanva: a visual database designer that checks as you draw · Rasool Khan</title>
+<meta name="description" content="Case study: DBCanva, a drag-and-drop database schema designer that validates relationships as you draw and exports SQL for PostgreSQL, MySQL and SQLite. Next.js, React Flow, IndexedDB, FastAPI.">
+<meta property="og:title" content="DBCanva: a visual database designer that checks as you draw">
+<meta property="og:description" content="Drag-and-drop schema design with live validation and one-click SQL for three databases. Next.js + React Flow, local-first.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://rasoolkhan06.github.io/assets/img/dbcanva/canvas.jpg">
+<link rel="canonical" href="https://rasoolkhan06.github.io/work/dbcanva/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/case.css">
+</head>
+<body>
+
+<header class="site-header">
+<a class="site-name" href="/">Rasool Khan</a>
+<nav class="site-nav" aria-label="Main">
+<a href="/#projects">Work</a>
+<a href="/#experience">Experience</a>
+<a class="btn" href="#contact">Hire me</a>
+</nav>
+</header>
+
+<main>
+<div class="wrap">
+
+<section class="intro">
+<a class="back" href="/#projects">← All work</a>
+<span class="tag">Complex Next.js app · React Flow canvas · local-first</span>
+<h1>DBCanva</h1>
+<p class="lead">A visual database schema designer. You draw tables and relationships on a canvas, it checks them the way a database would while you draw, and it exports ready-to-run SQL for PostgreSQL, MySQL or SQLite.</p>
+<div class="links">
+<a class="button primary" href="https://app.dbcanva.com">Open the app</a>
+<a class="button ghost" href="https://dbcanva.com">Product site</a>
+</div>
+</section>
+
+<dl class="facts">
+<div><dt>Role</dt><dd>Solo: product, design, build</dd></div>
+<div><dt>Built</dt><dd>Dec 2025 – Jan 2026, ongoing</dd></div>
+<div><dt>Stack</dt><dd>Next.js, TypeScript, React Flow, Zustand, IndexedDB, FastAPI, PostgreSQL</dd></div>
+<div><dt>Status</dt><dd>Live beta, no sign-up · private repo, walkthrough on request</dd></div>
+</dl>
+
+<figure class="shot">
+<img src="/assets/img/dbcanva/canvas.jpg" width="1600" height="903" alt="DBCanva canvas showing four tables (customers, products, orders, order_items) with their columns, types and key markers, joined by relationship lines. The toolbar reads: shop, 4 tables, 3 relations, PostgreSQL.">
+<figcaption>An e-commerce schema built from a template: four tables, three relationships, PostgreSQL dialect.</figcaption>
+</figure>
+
+<section class="section prose">
+<h2>The problem</h2>
+<p>Most schemas start in one of two places. A general whiteboard tool, which knows nothing about databases and happily lets you draw a foreign key to the wrong column. Or straight SQL, where mistakes only show up when a migration fails.</p>
+<p>DBCanva sits in between: as easy as drawing boxes, but strict like a database.</p>
+</section>
+
+<section class="section prose">
+<h2>What I built</h2>
+<ul class="bullets">
+<li><strong>A drag-and-drop canvas.</strong> Tables, columns, indexes, and relationships drawn from one column to another, with a side panel for editing details.</li>
+<li><strong>A schema engine in its own package.</strong> 34 validation checks, such as a missing or nullable primary key, a foreign key that points at a non-unique column or a column of another type, and types a dialect doesn't support. A linter and best-practice hints sit on top.</li>
+<li><strong>SQL for three databases.</strong> One click generates DDL for PostgreSQL, MySQL or SQLite. Schemas also import and export as JSON.</li>
+<li><strong>Local-first.</strong> Everything is saved in the browser. It works offline and needs no account.</li>
+<li><strong>Ready for a paid plan.</strong> The free tier has limits (2 schemas, 5 tables each), enforced through a capability layer, plus templates, a guided tutorial and themes.</li>
+<li><strong>A backend for cloud sync.</strong> A FastAPI service with JWT auth, schema CRUD, bulk import and Alembic migrations is built and waiting. It isn't switched on yet.</li>
+</ul>
+</section>
+
+<figure class="shot">
+<img src="/assets/img/dbcanva/sql.jpg" width="1600" height="903" loading="lazy" alt="Generated SQL dialog showing CREATE TABLE statements for customers and products in PostgreSQL, with Copy to Clipboard and Download .sql buttons.">
+<figcaption>Generate SQL turns the drawing into DDL for the chosen database.</figcaption>
+</figure>
+
+<section class="section">
+<h2>Architecture</h2>
+<figure class="diagram">
+<div class="scroll" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens">
+<svg viewBox="0 0 960 476" role="img" aria-labelledby="arch-title arch-desc">
+<title id="arch-title">DBCanva architecture</title>
+<desc id="arch-desc">Everything live runs in the browser. The React Flow canvas reads and writes one Zustand store. The store calls the schema engine to validate, lint and generate SQL, and saves through a storage interface. Today the storage interface writes to IndexedDB in the browser. A FastAPI backend with PostgreSQL is built but not live; the storage interface will sync to it only after the user agrees.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16181D"/></marker><marker id="arr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A4F5C"/></marker></defs>
+
+<rect class="group" x="16" y="16" width="612" height="444" rx="14"/>
+<text class="g" x="32" y="40">BROWSER · NEXT.JS ON VERCEL</text>
+
+<rect class="box" x="44" y="60" width="248" height="64" rx="8"/>
+<text class="t" x="60" y="88">React Flow canvas</text><text class="s" x="60" y="108">tables · columns · links</text>
+<rect class="box" x="44" y="190" width="248" height="64" rx="8"/>
+<text class="t" x="60" y="218">Zustand store</text><text class="s" x="60" y="238">one source of truth</text>
+<rect class="box accent" x="344" y="60" width="256" height="64" rx="8"/>
+<text class="t" x="360" y="88">schema-engine</text><text class="s" x="360" y="108">validate · lint · SQL</text>
+<rect class="box" x="44" y="320" width="248" height="64" rx="8"/>
+<text class="t" x="60" y="348">Storage interface</text><text class="s" x="60" y="368">local or cloud</text>
+<rect class="box" x="344" y="320" width="256" height="64" rx="8"/>
+<text class="t" x="360" y="348">IndexedDB</text><text class="s" x="360" y="368">default · offline</text>
+
+<text class="g" x="676" y="210">BUILT, NOT LIVE YET</text>
+<rect class="box planned" x="676" y="226" width="264" height="64" rx="8"/>
+<text class="t" x="692" y="254">FastAPI</text><text class="s" x="692" y="274">JWT · schema CRUD · import</text>
+<rect class="box planned" x="676" y="346" width="264" height="64" rx="8"/>
+<text class="t" x="692" y="374">PostgreSQL</text><text class="s" x="692" y="394">Alembic migrations</text>
+
+<path class="wire" d="M168 126 V188" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<path class="wire" d="M292 222 H472 V126" marker-end="url(#arr)"/>
+<path class="wire" d="M168 256 V318" marker-end="url(#arr)"/>
+<path class="wire" d="M292 352 H342" marker-end="url(#arr)"/>
+<path class="wire planned" d="M168 384 V414 H652 V258 H674" marker-end="url(#arr-p)"/>
+<path class="wire planned" d="M808 290 V344" marker-end="url(#arr-p)"/>
+<text class="note" x="300" y="438">syncs only after the user says yes</text>
+</svg>
+</div>
+<figcaption>Everything that is live runs in the browser. The dashed parts are built and tested, and will turn on with sign-in and cloud sync.</figcaption>
+</figure>
+</section>
+
+<section class="section">
+<h2>Decisions that mattered</h2>
+<div class="cards">
+<div class="card"><h3>Rules live outside the UI</h3><p>Validation, linting and SQL generation sit in a separate TypeScript package with no React in it. The canvas only renders results, so the rules can be tested on their own and reused.</p></div>
+<div class="card"><h3>A written data promise</h3><p>Storage sits behind one interface with a local and a cloud version. The contract is written into the code: local data is never uploaded without the user confirming, and export works on every plan, signed in or not.</p></div>
+<div class="card"><h3>Gate by capability, not by plan</h3><p>The app asks “can this user create a schema?” rather than “is this a free user?”. Prices and limits can change without touching the screens that use them.</p></div>
+</div>
+</section>
+
+<section class="section">
+<h2>What broke, and how I fixed it</h2>
+<div class="breaks">
+<article class="break"><div>
+<h3>Dragging a table lagged</h3>
+<dl>
+<dt>Symptom</dt><dd>Moving a table around the canvas stuttered.</dd>
+<dt>Cause</dt><dd>The hover state was a dependency of the effect that rebuilt every node and every edge. During a drag the pointer passes over tables, and each hover change rebuilt the whole graph.</dd>
+<dt>Fix</dt><dd>Split node updates from edge updates, took hover out of the edge rebuild, ignored hover changes during a drag, and kept animated transitions for layout changes only, never for a manual drag.</dd>
+</dl>
+</div></article>
+<article class="break"><div>
+<h3>The canvas accepted links no database would</h3>
+<dl>
+<dt>Symptom</dt><dd>You could draw a relationship from a column to itself, from a text column to a UUID key, or the same link twice in opposite directions. The mistake only surfaced later, in the SQL.</dd>
+<dt>Cause</dt><dd>The canvas saved any connection React Flow allowed. Nothing checked a link before it was created.</dd>
+<dt>Fix</dt><dd>Five checks now run the moment you drop a link: no self-reference, one side must be a primary key or unique, no duplicates in either direction, and the two types must be compatible. Types are grouped into families, so an integer can point at a serial key but a UUID only at a UUID. Each rejection says why in plain words.</dd>
+</dl>
+</div></article>
+</div>
+</section>
+
+<section class="section">
+<h2>Where it stands</h2>
+<div class="stats">
+<div class="stat"><b>3</b><span>SQL dialects generated from one drawing: PostgreSQL, MySQL and SQLite.</span></div>
+<div class="stat"><b>34</b><span>Schema checks, plus a linter and best-practice hints.</span></div>
+<div class="stat"><b>0</b><span>Sign-ups or servers needed to use it. Your data stays in your browser.</span></div>
+<div class="stat"><b>Next</b><span>A query-plan viewer that reads EXPLAIN output from PostgreSQL, MySQL and SQL Server. The parsers are built and tested.</span></div>
+</div>
+</section>
+
+<nav class="next" aria-label="Next case study">
+<div><span>Next case study</span><a href="/work/indexedcode/">IndexedCode: a learning site on Next.js + Supabase →</a></div>
+</nav>
+
+</div>
+</main>
+
+<section id="contact" class="cta">
+<div class="wrap">
+<h2>Need a complex editor, canvas or dashboard built?</h2>
+<p>Tell me what your users need to do on screen. I usually reply within a day.</p>
+<div class="links">
+<a class="button" href="https://www.upwork.com/freelancers/~0184228889aab11965">Hire me on Upwork</a>
+<a class="button outline" href="mailto:rs.khan1997@gmail.com">Email me</a>
+</div>
+</div>
+</section>
+
+<footer class="site-footer">© 2026 Rasool Khan · Bengaluru</footer>
+</body>
+</html>

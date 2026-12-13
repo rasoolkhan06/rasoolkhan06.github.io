@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IndexedCode: a learning site on Next.js and Supabase · Rasool Khan</title>
+<meta name="description" content="Case study: IndexedCode, a visual learning journal for DSA patterns and system design. Next.js 16, Supabase Auth, server-side code runner, per-page SEO, analytics.">
+<meta property="og:title" content="IndexedCode: a learning site on Next.js and Supabase">
+<meta property="og:description" content="50 visual lessons on DSA patterns and system design, with Supabase auth, a code scratchpad and SEO on every page.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://rasoolkhan06.github.io/assets/img/indexedcode/home.jpg">
+<link rel="canonical" href="https://rasoolkhan06.github.io/work/indexedcode/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/case.css">
+</head>
+<body>
+
+<header class="site-header">
+<a class="site-name" href="/">Rasool Khan</a>
+<nav class="site-nav" aria-label="Main">
+<a href="/#projects">Work</a>
+<a href="/#experience">Experience</a>
+<a class="btn" href="#contact">Hire me</a>
+</nav>
+</header>
+
+<main>
+<div class="wrap">
+
+<section class="intro">
+<a class="back" href="/#projects">← All work</a>
+<span class="tag">Next.js + Supabase · auth, SEO, analytics</span>
+<h1>IndexedCode</h1>
+<p class="lead">A learning journal for developers who think on paper. Visual lessons on the patterns behind coding problems and on system design, with sign-in, a code scratchpad and search-friendly pages.</p>
+<div class="links">
+<a class="button primary" href="https://indexedcode.com">Visit indexedcode.com</a>
+</div>
+</section>
+
+<dl class="facts">
+<div><dt>Role</dt><dd>Solo: content, design, build</dd></div>
+<div><dt>Built</dt><dd>January – May 2026</dd></div>
+<div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Supabase Auth, Monaco, Vercel</dd></div>
+<div><dt>Status</dt><dd>Live · private repo, walkthrough on request</dd></div>
+</dl>
+
+<figure class="shot">
+<img src="/assets/img/indexedcode/home.jpg" width="1600" height="1000" alt="IndexedCode home page in its dark sketch style: the headline 'The Master Journal.', an Open Workbook button, and hand-drawn cards for a binary search snippet and a load balancer sketch.">
+<figcaption>The home page, in the hand-drawn “sketch” style. Readers can switch to a cleaner modern style.</figcaption>
+</figure>
+
+<section class="section prose">
+<h2>The problem</h2>
+<p>Most interview prep is either a wall of text or a list of problems to grind. Neither teaches you to see the pattern underneath, which is what actually transfers to a new problem.</p>
+<p>IndexedCode teaches the pattern itself: the mental model, the invariant that holds at every step, the common mistakes, and what an interviewer is looking for.</p>
+</section>
+
+<section class="section prose">
+<h2>What I built</h2>
+<ul class="bullets">
+<li><strong>50 lessons.</strong> All 11 core DSA patterns, from two pointers to dynamic programming, and 39 system design topics, from latency maths to consensus, with worked case studies such as a chat app and a news feed.</li>
+<li><strong>Two looks, one codebase.</strong> A design-system switch flips every page between a hand-drawn sketch style and a clean modern one.</li>
+<li><strong>Accounts on Supabase.</strong> Email sign-up with confirmation, Google and GitHub sign-in, and password reset. The session is refreshed on every request.</li>
+<li><strong>A code scratchpad.</strong> A Monaco editor that runs Java through a server-side route, so the code-runner API key never reaches the browser.</li>
+<li><strong>Built to be found.</strong> Its own title and description on every page, a sitemap of every route, robots rules, and next/previous links between lessons. GA4 and Microsoft Clarity show what readers actually use.</li>
+<li><strong>A blog without a CMS.</strong> Posts come from a Substack RSS feed, fetched on the server.</li>
+</ul>
+</section>
+
+<figure class="shot">
+<img src="/assets/img/indexedcode/sliding-window.jpg" width="1600" height="1000" loading="lazy" alt="The Sliding Window lesson: four concept cards (dynamic boundaries, state tracking, validity condition, single pass), a mental-model callout, and an on-page navigation listing sections such as Common Mistakes and Interview Guidance.">
+<figcaption>A DSA lesson. Each one follows the same path: the idea, the invariant, the variants, the problems, the common mistakes and the interview guidance.</figcaption>
+</figure>
+
+<section class="section">
+<h2>Architecture</h2>
+<figure class="diagram">
+<div class="scroll" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens">
+<svg viewBox="0 0 960 400" role="img" aria-labelledby="arch-title arch-desc">
+<title id="arch-title">IndexedCode architecture</title>
+<desc id="arch-desc">A reader's browser talks to one Next.js 16 app on Vercel. Inside it, proxy.ts refreshes the Supabase session on every request, 50 lesson pages are rendered with their own metadata and a sitemap, an /api/execute route forwards scratchpad code to JDoodle on the server, and /blog reads a Substack RSS feed on the server.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16181D"/></marker></defs>
+
+<rect class="box" x="20" y="168" width="170" height="64" rx="8"/>
+<text class="t" x="36" y="196">Reader</text><text class="s" x="36" y="216">any browser</text>
+
+<rect class="group" x="252" y="14" width="420" height="372" rx="14"/>
+<text class="g" x="268" y="36">NEXT.JS 16 ON VERCEL</text>
+
+<rect class="box" x="272" y="50" width="380" height="64" rx="8"/>
+<text class="t" x="288" y="78">proxy.ts</text><text class="s" x="288" y="98">refreshes the session on every request</text>
+<rect class="box accent" x="272" y="130" width="380" height="64" rx="8"/>
+<text class="t" x="288" y="158">50 lesson pages</text><text class="s" x="288" y="178">per-page metadata · sitemap · robots</text>
+<rect class="box" x="272" y="210" width="380" height="64" rx="8"/>
+<text class="t" x="288" y="238">/api/execute</text><text class="s" x="288" y="258">server-side, API key stays secret</text>
+<rect class="box" x="272" y="290" width="380" height="64" rx="8"/>
+<text class="t" x="288" y="318">/blog</text><text class="s" x="288" y="338">Substack RSS, fetched on the server</text>
+
+<rect class="box" x="740" y="50" width="200" height="64" rx="8"/>
+<text class="t" x="756" y="78">Supabase Auth</text><text class="s" x="756" y="98">email · Google · GitHub</text>
+<rect class="box" x="740" y="210" width="200" height="64" rx="8"/>
+<text class="t" x="756" y="238">JDoodle</text><text class="s" x="756" y="258">runs the Java</text>
+<rect class="box" x="740" y="290" width="200" height="64" rx="8"/>
+<text class="t" x="756" y="318">Substack</text><text class="s" x="756" y="338">RSS feed</text>
+
+<path class="wire" d="M190 200 H250" marker-end="url(#arr)"/>
+<path class="wire" d="M652 82 H738" marker-end="url(#arr)"/>
+<path class="wire" d="M652 242 H738" marker-end="url(#arr)"/>
+<path class="wire" d="M652 322 H738" marker-end="url(#arr)"/>
+</svg>
+</div>
+<figcaption>One Next.js app with no separate backend. Supabase handles accounts, and the two outside services are only ever called from the server.</figcaption>
+</figure>
+</section>
+
+<section class="section">
+<h2>Decisions that mattered</h2>
+<div class="cards">
+<div class="card"><h3>Secrets stay on the server</h3><p>The scratchpad never calls the code runner from the browser. A server route forwards the code, so the API key can't be copied out of the page.</p></div>
+<div class="card"><h3>Sessions refreshed at the edge of every request</h3><p>The Next.js proxy refreshes the Supabase session before any page renders, so server-rendered pages always know who is signed in.</p></div>
+<div class="card"><h3>SEO from day one</h3><p>Every lesson declares its own title and description, and the sitemap lists every route. A content site lives or dies by search, so this went in early, not as a cleanup.</p></div>
+</div>
+</section>
+
+<section class="section">
+<h2>What broke, and how I fixed it</h2>
+<div class="breaks">
+<article class="break"><div>
+<h3>The header showed the wrong sign-in state</h3>
+<dl>
+<dt>Symptom</dt><dd>After signing in or out, the user menu in the header could keep showing the old state until a full page reload.</dd>
+<dt>Cause</dt><dd>The menu was rendered on the server. Signing in or out happens in the browser, and nothing told the already-rendered header.</dd>
+<dt>Fix</dt><dd>Moved the menu into a small client component that reads the current user and subscribes to Supabase's auth events, so it updates the moment the session changes.</dd>
+</dl>
+</div></article>
+<article class="break"><div>
+<h3>A curriculum reshuffle broke the navigation</h3>
+<dl>
+<dt>Symptom</dt><dd>After the system design phases were renumbered, phase links pointed at the old numbers and led readers to the wrong pages.</dd>
+<dt>Cause</dt><dd>Navigation paths were written out by hand on each phase page, so renumbering the phases left them behind.</dd>
+<dt>Fix</dt><dd>Realigned every phase link to the new numbering and removed the pages that no longer belonged. Shared previous/next navigation now comes from one list of lessons instead of hand-written links.</dd>
+</dl>
+</div></article>
+</div>
+</section>
+
+<section class="section">
+<h2>Where it stands</h2>
+<div class="stats">
+<div class="stat"><b>11 / 11</b><span>Core DSA patterns published.</span></div>
+<div class="stat"><b>39</b><span>System design topics live, with more planned.</span></div>
+<div class="stat"><b>2</b><span>Complete visual styles, switchable on every page.</span></div>
+<div class="stat"><b>3</b><span>Ways to sign in: email, Google and GitHub.</span></div>
+</div>
+</section>
+
+<nav class="next" aria-label="Next case study">
+<div><span>Next case study</span><a href="/work/agent-eval-crm/">Agent Eval CRM: a gradable sandbox for AI agents →</a></div>
+</nav>
+
+</div>
+</main>
+
+<section id="contact" class="cta">
+<div class="wrap">
+<h2>Building on Next.js and Supabase?</h2>
+<p>Auth, data, SEO and a clean deploy, done properly from the first commit. I usually reply within a day.</p>
+<div class="links">
+<a class="button" href="https://www.upwork.com/freelancers/~0184228889aab11965">Hire me on Upwork</a>
+<a class="button outline" href="mailto:rs.khan1997@gmail.com">Email me</a>
+</div>
+</div>
+</section>
+
+<footer class="site-footer">© 2026 Rasool Khan · Bengaluru</footer>
+</body>
+</html>

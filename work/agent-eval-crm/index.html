@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Eval CRM: a gradable sandbox for AI agents · Rasool Khan</title>
+<meta name="description" content="Case study: a CRM and email inbox for AI agents to work in, with one-call reset and a row-level diff of what the agent changed. FastAPI, Postgres, MCP, React, Docker.">
+<meta property="og:title" content="Agent Eval CRM: a gradable sandbox for AI agents">
+<meta property="og:description" content="A CRM and inbox for AI agents, with snapshot, reset and a row-level diff for grading. FastAPI + Postgres + MCP.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://rasoolkhan06.github.io/assets/img/agent-eval-crm/sandbox.jpg">
+<link rel="canonical" href="https://rasoolkhan06.github.io/work/agent-eval-crm/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/case.css">
+</head>
+<body>
+
+<header class="site-header">
+<a class="site-name" href="/">Rasool Khan</a>
+<nav class="site-nav" aria-label="Main">
+<a href="/#projects">Work</a>
+<a href="/#experience">Experience</a>
+<a class="btn" href="#contact">Hire me</a>
+</nav>
+</header>
+
+<main>
+<div class="wrap">
+
+<section class="intro">
+<a class="back" href="/#projects">← All work</a>
+<span class="tag">Agent environment · FastAPI + Postgres + MCP</span>
+<h1>Agent Eval CRM</h1>
+<p class="lead">A small CRM and email inbox for AI agents to work in. It resets to a known state in one call and reports exactly which rows an agent changed, so a script can grade every run.</p>
+<div class="links">
+<a class="button primary" href="https://agent-eval-crm.onrender.com">Open the live demo</a>
+<a class="button ghost" href="https://github.com/rasoolkhan06/agent-eval-crm">Read the code</a>
+</div>
+</section>
+
+<dl class="facts">
+<div><dt>Role</dt><dd>Solo: design, build, deploy</dd></div>
+<div><dt>Built</dt><dd>December 2026</dd></div>
+<div><dt>Stack</dt><dd>FastAPI, SQLAlchemy, Postgres 16, MCP, React + Vite, Docker</dd></div>
+<div><dt>Status</dt><dd>Live on Render · public repo</dd></div>
+</dl>
+
+<figure class="shot">
+<img src="/assets/img/agent-eval-crm/sandbox.jpg" width="1600" height="955" alt="Sandbox view: a row-level diff against the baseline snapshot, listing the deal, note, email and thread rows the agent changed, next to an audit log of every write tagged MCP or REST.">
+<figcaption>The sandbox view after an agent finished two tasks over MCP: a row-level diff against the baseline, and an audit log of every write, tagged by where it came from.</figcaption>
+</figure>
+
+<section class="section prose">
+<h2>The problem</h2>
+<p>Teams building AI agents need somewhere safe to test them. Real SaaS accounts are slow, flaky and risky to hand to an agent, and they give you no ground truth: after a run, nobody can say exactly what the agent changed, or whether it was the right change.</p>
+<p>What these teams ask for is always the same three things: <strong>realistic data</strong>, <strong>a known starting state</strong>, and <strong>a way to inspect the result</strong>.</p>
+</section>
+
+<section class="section prose">
+<h2>What I built</h2>
+<ul class="bullets">
+<li><strong>A linked business world.</strong> 12 companies, 40 contacts, 24 deals, notes, tasks and email threads that refer to each other. A task like “reply to the discount request and move that deal to negotiation” spans the inbox and the CRM.</li>
+<li><strong>One correct answer per task.</strong> The seed is deterministic: the same ids and the same text on every run. It also has deliberate decoys, such as a second deal at the same company, to catch an agent that grabs the wrong one.</li>
+<li><strong>The same rules everywhere.</strong> MCP tools, REST endpoints and the web UI all go through one service layer, with the same validation and the same errors.</li>
+<li><strong>Grading built in.</strong> Named snapshots, a one-call reset, a row-level diff with before and after values, and an audit log that records whether each write came from MCP or REST.</li>
+<li><strong>Something to show a client.</strong> The web UI marks every row the agent touched while it works. Example tasks, a grader script and two reference agents (one careful, one sloppy) ship in the repo.</li>
+</ul>
+</section>
+
+<div class="shot-pair">
+<figure>
+<img src="/assets/img/agent-eval-crm/inbox.jpg" width="1600" height="955" loading="lazy" alt="Inbox view with the threads the agent replied to or labelled marked in orange, and the agent's reply at the bottom of the open thread.">
+<figcaption>Inbox: threads the agent replied to or labelled are marked.</figcaption>
+</figure>
+<figure>
+<img src="/assets/img/agent-eval-crm/deals.jpg" width="1600" height="955" loading="lazy" alt="Deals board in columns by stage, with the deal the agent moved to negotiation highlighted.">
+<figcaption>Deals board: the deal the agent moved to negotiation is highlighted.</figcaption>
+</figure>
+</div>
+
+<section class="section">
+<h2>Architecture</h2>
+<figure class="diagram">
+<div class="scroll" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens">
+<svg viewBox="0 0 960 420" role="img" aria-labelledby="arch-title arch-desc">
+<title id="arch-title">Agent Eval CRM architecture</title>
+<desc id="arch-desc">An AI agent calls the /mcp endpoint, the web UI calls /api, and the grader calls /api/sandbox, all inside one FastAPI app. /mcp and /api both go through services.py, which validates and writes the audit log. /api/sandbox goes through snapshot.py for dump, restore and diff. Both write to Postgres 16, or SQLite on the hosted demo.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16181D"/></marker></defs>
+
+<rect class="box" x="20" y="50" width="170" height="64" rx="8"/>
+<text class="t" x="36" y="78">AI agent</text><text class="s" x="36" y="98">any MCP client</text>
+<rect class="box" x="20" y="170" width="170" height="64" rx="8"/>
+<text class="t" x="36" y="198">Web UI</text><text class="s" x="36" y="218">React + Vite</text>
+<rect class="box" x="20" y="300" width="170" height="64" rx="8"/>
+<text class="t" x="36" y="328">Grader</text><text class="s" x="36" y="348">grade.py</text>
+
+<rect class="group" x="246" y="14" width="462" height="392" rx="14"/>
+<text class="g" x="262" y="36">FASTAPI APP · ONE PROCESS</text>
+
+<rect class="box accent" x="266" y="50" width="196" height="64" rx="8"/>
+<text class="t" x="282" y="78">/mcp</text><text class="s" x="282" y="98">MCP tools</text>
+<rect class="box" x="266" y="170" width="196" height="64" rx="8"/>
+<text class="t" x="282" y="198">/api</text><text class="s" x="282" y="218">REST</text>
+<rect class="box" x="266" y="300" width="196" height="64" rx="8"/>
+<text class="t" x="282" y="328">/api/sandbox</text><text class="s" x="282" y="348">snapshot · reset · diff</text>
+
+<rect class="box" x="500" y="110" width="192" height="64" rx="8"/>
+<text class="t" x="516" y="138">services.py</text><text class="s" x="516" y="158">validation + audit</text>
+<rect class="box" x="500" y="300" width="192" height="64" rx="8"/>
+<text class="t" x="516" y="328">snapshot.py</text><text class="s" x="516" y="348">dump · restore · diff</text>
+
+<path class="box" d="M780 175 v80 a80 12 0 0 0 160 0 v-80"/>
+<ellipse class="box" cx="860" cy="175" rx="80" ry="12"/>
+<text class="t" x="860" y="220" text-anchor="middle">Postgres 16</text>
+<text class="s" x="860" y="240" text-anchor="middle">SQLite on the demo</text>
+
+<path class="wire" d="M190 82 H264" marker-end="url(#arr)"/>
+<path class="wire" d="M190 202 H264" marker-end="url(#arr)"/>
+<path class="wire" d="M190 332 H264" marker-end="url(#arr)"/>
+<path class="wire" d="M462 82 H480 V128 H498" marker-end="url(#arr)"/>
+<path class="wire" d="M462 202 H480 V156 H498" marker-end="url(#arr)"/>
+<path class="wire" d="M462 332 H498" marker-end="url(#arr)"/>
+<path class="wire" d="M692 142 H736 V200 H778" marker-end="url(#arr)"/>
+<path class="wire" d="M692 332 H736 V232 H778" marker-end="url(#arr)"/>
+</svg>
+</div>
+<figcaption>Locally it runs as three containers (nginx, the API and Postgres). The hosted demo packs the UI, API and MCP server into one image on SQLite.</figcaption>
+</figure>
+<div class="prose">
+<ul class="bullets">
+<li><strong>Sandbox controls are REST-only on purpose.</strong> The agent under test can't reset its own world or read its own grade.</li>
+<li><strong>Reading has no side effects.</strong> Opening a thread doesn't mark it read, so browsing never shows up in the diff as a change.</li>
+<li><strong>Resets give the same ids.</strong> Restoring a snapshot realigns the Postgres id sequences, so the same run produces the same rows every time.</li>
+</ul>
+</div>
+</section>
+
+<section class="section">
+<h2>Decisions that mattered</h2>
+<div class="cards">
+<div class="card"><h3>Errors an agent can act on</h3><p>By default the MCP SDK hides the reason a tool failed. Every tool now turns domain errors into tool errors, so the agent reads “deal 999 not found” instead of a bare failure, and can recover.</p></div>
+<div class="card"><h3>Structured output from every tool</h3><p>Tools return typed data, so MCP clients get structured content and a published output schema. Real agents make fewer parsing mistakes.</p></div>
+<div class="card"><h3>A public demo strangers can't wreck</h3><p>Demo mode resets the world every hour, keeps the baseline read-only and caps writes, snapshots and request size. Anyone can try it without breaking it for the next visitor.</p></div>
+</div>
+</section>
+
+<section class="section">
+<h2>What broke, and how I fixed it</h2>
+<p class="prose">Every one of these is logged in the repo's <a href="https://github.com/rasoolkhan06/agent-eval-crm/blob/main/BUILD_LOG.md">build log</a>, with the cause and the fix.</p>
+<div class="breaks">
+<article class="break"><div>
+<h3>The seed made two identical deals per company</h3>
+<dl>
+<dt>Symptom</dt><dd>One test task had two correct-looking answers: two deals at the same company, same plan, amount, contact and stage.</dd>
+<dt>Cause</dt><dd>Deal <code>i</code> took company <code>i % 12</code>, stage <code>i % 6</code> and owner <code>i % 3</code>. Since 12 is a multiple of 6 and 3, deals <code>i</code> and <code>i + 12</code> always matched.</dd>
+<dt>Fix</dt><dd>Shifted the second round of deals by one stage and rotated owners independently. The example task now uses a company with one deal at proposal and one at negotiation, so an agent that grabs the wrong one gets caught.</dd>
+</dl>
+</div></article>
+<article class="break"><div>
+<h3>Tests passed on SQLite, but Postgres refused the seed</h3>
+<dl>
+<dt>Symptom</dt><dd>The first <code>docker compose up</code> failed with a foreign-key violation: emails were inserted before their threads.</dd>
+<dt>Cause</dt><dd>Without ORM relationships, SQLAlchemy doesn't order inserts across tables. SQLite ignores foreign keys unless you turn them on, so the tests never saw it.</dd>
+<dt>Fix</dt><dd>Turned on foreign-key enforcement for SQLite. All 18 tests then failed the same way, which confirmed the cause. The seed now writes tables in dependency order.</dd>
+</dl>
+</div></article>
+<article class="break"><div>
+<h3>Every time was off by five and a half hours</h3>
+<dl>
+<dt>Symptom</dt><dd>A reply sent at 4:50 PM in India showed as 11:20 AM once the API moved into Docker.</dd>
+<dt>Cause</dt><dd>The API stored times from the server's local clock: IST on my Mac, UTC in the container. Plain dates had the opposite bug and would show a day early for anyone west of UTC.</dd>
+<dt>Fix</dt><dd>The API always records UTC, and the UI shows times in the viewer's zone and dates unshifted. Checked in headless Chrome as Kolkata and Los Angeles.</dd>
+</dl>
+</div></article>
+<article class="break"><div>
+<h3>The health check said OK while every query failed</h3>
+<dl>
+<dt>Symptom</dt><dd>Mid-test, reset returned 500 and every endpoint that touches the database failed. <code>/api/health</code> still answered OK.</dd>
+<dt>Cause</dt><dd>The Mac's disk was full, which starved Docker's virtual disk and stalled Postgres writes. The health check never touched the database.</dd>
+<dt>Fix</dt><dd>Health now runs a real query with a 2-second timeout and returns 503 on failure. Services restart automatically, and the API retries the database at startup instead of exiting.</dd>
+</dl>
+</div></article>
+</div>
+</section>
+
+<section class="section">
+<h2>Results</h2>
+<div class="stats">
+<div class="stat"><b>8 / 8</b><span>A real Claude Code agent, using only the MCP tools, passed every check on both tasks against the live demo.</span></div>
+<div class="stat"><b>5 / 8, 4 / 8</b><span>Scores for the sloppy reference agent, which edits the wrong deal, trashes mail it should archive and skips replies. The grader flags each mistake.</span></div>
+<div class="stat"><b>31</b><span>Automated tests, including MCP round trips, reset and diff.</span></div>
+<div class="stat"><b>~27 s</b><span>Cold start on Render's free plan, at about 94 MB of memory.</span></div>
+</div>
+</section>
+
+<nav class="next" aria-label="Next case study">
+<div><span>Next case study</span><a href="/work/dbcanva/">DBCanva: a visual database designer →</a></div>
+</nav>
+
+</div>
+</main>
+
+<section id="contact" class="cta">
+<div class="wrap">
+<h2>Need a sandbox, MCP server or eval harness for your agents?</h2>
+<p>Tell me what your agents need to do and how you want to score them. I usually reply within a day.</p>
+<div class="links">
+<a class="button" href="https://www.upwork.com/freelancers/~0184228889aab11965">Hire me on Upwork</a>
+<a class="button outline" href="mailto:rs.khan1997@gmail.com">Email me</a>
+</div>
+</div>
+</section>
+
+<footer class="site-footer">© 2026 Rasool Khan · Bengaluru</footer>
+</body>
+</html>
